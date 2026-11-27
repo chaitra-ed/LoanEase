@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LoanEase is a frontend-only Loan EMI Calculator with dashboard, EMI analysis, loan comparison, calculation history and amortization schedule.">
+    <title>LoanEase – Loan EMI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <noscript>
+        <div class="noscript-warning">LoanEase needs JavaScript to work. Please enable JavaScript in your browser.</div>
+    </noscript>
+
+    <!-- =========================================================
+         VIEW 1: LANDING (PUBLIC HOME PAGE)
+         ========================================================= -->
+    <div id="landingView" class="view">
+
+        <!-- Navigation bar -->
+        <header class="navbar">
+            <div class="container nav-container">
+                <a href="#home" class="brand">
+                    <span class="brand-icon">₹</span>
+                    <span class="brand-text">Loan<span class="brand-accent">Ease</span></span>
+                </a>
+
+                <button id="landingMenuToggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="landingNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <nav id="landingNav" class="nav-links" aria-label="Main navigation">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <button type="button" class="btn btn-small btn-outline-light" data-view-target="login">Login</button>
+                    <button type="button" class="btn btn-small btn-primary" data-view-target="register">Register</button>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero / introduction -->
+            <section id="home" class="hero">
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <p class="hero-tag">Smart Loan Planning</p>
+                        <h1>Plan Your Loan with Confidence</h1>
+                        <p class="hero-description">
+                            LoanEase is a simple loan planning workspace. Calculate your monthly EMI, understand how much
+                            interest you will pay, compare loan offers and keep a record of your calculations, all in
+                            your browser.
+                        </p>
+                        <div class="hero-buttons">
+                            <button type="button" class="btn btn-primary" data-view-target="register">Get Started Free</button>
+                            <button type="button" class="btn btn-outline-light" data-view-target="login">Login</button>
+                        </div>
+                    </div>
+
+                    <div class="hero-card" aria-hidden="true">
+                        <p class="hero-card-label">Sample Loan</p>
+                        <p class="hero-card-amount">₹10,00,000</p>
+                        <p class="hero-card-detail">8.5% p.a. for 5 years</p>
+                        <hr>
+                        <p class="hero-card-label">Monthly EMI</p>
+                        <p class="hero-card-emi">₹20,518</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section id="features" class="section-block">
+                <div class="container">
+                    <h2 class="section-title">Powerful Features, Simple to Use</h2>
+                    <p class="section-subtitle">Everything you need to understand your loan before you borrow.</p>
+
+                    <div class="feature-grid">
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">🧮</div>
+                            <h3>Accurate EMI Calculator</h3>
+                            <p>Uses the standard reducing-balance formula and correctly handles zero-interest loans.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">📊</div>
+                            <h3>EMI Analysis</h3>
+                            <p>A clear doughnut chart shows how your repayment splits between principal and interest.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">⚖️</div>
+                            <h3>Loan Comparison</h3>
+                            <p>Compare two loan options side by side and see which one costs you less overall.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">📅</div>
+                            <h3>Amortization Schedule</h3>
+                            <p>View month-wise opening balance, EMI, principal, interest and closing balance.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">🕘</div>
+                            <h3>Calculation History</h3>
+                            <p>Your calculations are saved in your browser and linked to your demonstration account.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">⬇️</div>
+                            <h3>CSV Download</h3>
+                            <p>Download your complete repayment schedule and open it in Excel or Google Sheets.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About -->
+            <section id="about" class="about-section">
+                <div class="container about-content">
+                    <div class="about-text">
+                        <h2 class="section-title left">About LoanEase</h2>
+                        <p>
+                            LoanEase is a Software Engineering mini project that demonstrates a complete multi-module
+                            financial web application built with HTML5, CSS3 and Vanilla JavaScript, with Chart.js
+                            for charts.
+                        </p>
+                        <p>
+                            It is a <strong>frontend-only</strong> project. There is no server and no database.
+                            Demonstration accounts and calculation history are kept in your own browser using
+                            LocalStorage, and your login session is kept in sessionStorage.
+                        </p>
+                        <p>
+                            Results are estimates for learning purposes. Please check the exact figures with your bank
+                            or lender before taking a loan.
+                        </p>
+                    </div>
+
+                    <div class="about-formula">
+                        <h3>How is EMI calculated?</h3>
+                        <p class="formula">EMI = P × r × (1 + r)<sup>n</sup> ÷ [(1 + r)<sup>n</sup> − 1]</p>
+                        <ul class="formula-list">
+                            <li><strong>P</strong> = Loan amount (principal)</li>
+                            <li><strong>r</strong> = Monthly interest rate (annual rate ÷ 12 ÷ 100)</li>
+                            <li><strong>n</strong> = Total number of monthly instalments</li>
+                        </ul>
+                        <p class="formula-note">If the interest rate is 0%, the EMI is simply P ÷ n.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container footer-content">
+                <div class="footer-brand">
+                    <span class="brand-text">Loan<span class="brand-accent">Ease</span></span>
+                    <p>A frontend-only Loan EMI Calculator built as a Software Engineering mini project.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#about">About</a>
+                    <button type="button" class="footer-link-btn" data-view-target="login">Login</button>
+                    <button type="button" class="footer-link-btn" data-view-target="register">Register</button>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2026</span> LoanEase. Results are estimates for learning purposes only and are not financial advice.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         VIEW 2: LOGIN
+         ========================================================= -->
+    <div id="loginView" class="view hidden">
+        <div class="auth-page">
+            <div class="auth-wrapper">
+                <div class="card auth-card">
+                    <button type="button" class="back-link" data-view-target="landing">&larr; Back to Home</button>
+
+                    <div class="auth-brand">
+                        <span class="brand-icon">₹</span>
+                        <span class="brand-text dark">Loan<span class="brand-accent">Ease</span></span>
+                    </div>
+
+                    <h1 class="auth-title">Welcome Back</h1>
+                    <p class="auth-subtitle">Login to your LoanEase demonstration account</p>
+
+                    <form id="loginForm" novalidate>
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" name="email" placeholder="you@example.com" autocomplete="email">
+                            <span class="error-message" id="loginEmailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password">
+                            <span class="error-message" id="loginPasswordError"></span>
+                        </div>
+
+                        <p class="error-message form-error" id="loginFormError" role="alert"></p>
+
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        New to LoanEase?
+                        <button type="button" class="text-link" data-view-target="register">Create an account</button>
+                    </p>
+
+                    <p class="demo-notice">
+                        <strong>Demo only:</strong> accounts exist only in this browser. There is no server, so there is
+                        no password reset. If you clear your browser data, you will need to register again.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 3: REGISTRATION
+         ========================================================= -->
+    <div id="registerView" class="view hidden">
+        <div class="auth-page">
+            <div class="auth-wrapper">
+                <div class="card auth-card">
+                    <button type="button" class="back-link" data-view-target="landing">&larr; Back to Home</button>
+
+                    <div class="auth-brand">
+                        <span class="brand-icon">₹</span>
+                        <span class="brand-text dark">Loan<span class="brand-accent">Ease</span></span>
+                    </div>
+
+                    <h1 class="auth-title">Create Account</h1>
+                    <p class="auth-subtitle">Register a demonstration account to get started</p>
+
+                    <form id="registerForm" novalidate>
+                        <div class="form-group">
+                            <label for="registerName">Full Name</label>
+                            <input type="text" id="registerName" name="fullName" placeholder="Your full name" autocomplete="name">
+                            <span class="error-message" id="registerNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address</label>
+                            <input type="email" id="registerEmail" name="email" placeholder="you@example.com" autocomplete="email">
+                            <span class="error-message" id="registerEmailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPhone">Phone Number</label>
+                            <input type="tel" id="registerPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" maxlength="14">
+                            <small class="field-hint">Enter a 10-digit Indian mobile number (starting with 6, 7, 8 or 9).</small>
+                            <span class="error-message" id="registerPhoneError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" name="password" placeholder="Create a password" autocomplete="new-password">
+                            <small class="field-hint">At least 8 characters, with letters and numbers.</small>
+                            <span class="error-message" id="registerPasswordError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerConfirm">Confirm Password</label>
+                            <input type="password" id="registerConfirm" name="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password">
+                            <span class="error-message" id="registerConfirmError"></span>
+                        </div>
+
+                        <p class="error-message form-error" id="registerFormError" role="alert"></p>
+
+                        <button type="submit" class="btn btn-primary btn-full">Register</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Already have an account?
+                        <button type="button" class="text-link" data-view-target="login">Login here</button>
+                    </p>
+
+                    <p class="demo-notice">
+                        <strong>Please note:</strong> this is a frontend-only demonstration. Your password is never saved
+                        as plain text. It is hashed in your browser using the Web Crypto API before saving. LocalStorage
+                        is not a database and this is not real, secure authentication. Do not use a password that you
+                        use anywhere else.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 4: APPLICATION (DASHBOARD WITH SIDEBAR)
+         ========================================================= -->
+    <div id="appView" class="view hidden">
+        <div class="app-layout">
+
+            <!-- Sidebar navigation -->
+            <aside id="sidebar" class="sidebar" aria-label="Dashboard navigation">
+                <div class="sidebar-header">
+                    <span class="brand-icon">₹</span>
+                    <span class="brand-text">Loan<span class="brand-accent">Ease</span></span>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <button type="button" class="sidebar-link active" data-module="dashboard">
+                        <span class="sidebar-icon" aria-hidden="true">🏠</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <button type="button" class="sidebar-link" data-module="calculator">
+                        <span class="sidebar-icon" aria-hidden="true">🧮</span>
+                        <span>EMI Calculator</span>
+                    </button>
+                    <button type="button" class="sidebar-link" data-module="analysis">
+                        <span class="sidebar-icon" aria-hidden="true">📊</span>
+                        <span>EMI Analysis</span>
+                    </button>
+                    <button type="button" class="sidebar-link" data-module="compare">
+                        <span class="sidebar-icon" aria-hidden="true">⚖️</span>
+                        <span>Compare Loans</span>
+                    </button>
+                    <button type="button" class="sidebar-link" data-module="history">
+                        <span class="sidebar-icon" aria-hidden="true">🕘</span>
+                        <span>History</span>
+                    </button>
+                    <button type="button" class="sidebar-link" data-module="schedule">
+                        <span class="sidebar-icon" aria-hidden="true">📅</span>
+                        <span>Amortization Schedule</span>
+                    </button>
+                    <button type="button" class="sidebar-link" data-module="profile">
+                        <span class="sidebar-icon" aria-hidden="true">👤</span>
+                        <span>Profile</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button type="button" id="sidebarLogoutBtn" class="btn btn-outline-light btn-full">Logout</button>
+                </div>
+            </aside>
+
+            <!-- Dark overlay behind the sidebar on mobile -->
+            <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+            <!-- Main area -->
+            <div class="app-main">
+
+                <!-- Top bar -->
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Open sidebar menu" aria-expanded="false" aria-controls="sidebar">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                        <h1 id="moduleTitle" class="topbar-title">Dashboard</h1>
+                    </div>
+                    <div class="topbar-user">
+                        <span id="topbarName" class="topbar-name">User</span>
+                        <span id="topbarAvatar" class="avatar" aria-hidden="true">U</span>
+                    </div>
+                </header>
+
+                <main class="app-content">
+
+                    <!-- ================= MODULE: DASHBOARD ================= -->
+                    <section id="module-dashboard" class="module active" aria-labelledby="moduleTitle">
+                        <div class="welcome-banner">
+                            <h2>Welcome, <span id="welcomeName">User</span>!</h2>
+                            <p>Here is a quick look at your loan calculations.</p>
+                        </div>
+
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <span class="stat-label">Total Calculations</span>
+                                <span class="stat-value" id="statTotalCalcs">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Total Loan Amount Calculated</span>
+                                <span class="stat-value" id="statTotalAmount">₹0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Latest Monthly EMI</span>
+                                <span class="stat-value" id="statLatestEmi">₹0</span>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="card">
+                                <h3 class="card-title">Latest Loan Calculation</h3>
+                                <p id="latestEmpty" class="placeholder-text">
+                                    You have not calculated any loan yet. Use the EMI Calculator to get started.
+                                </p>
+                                <dl id="latestDetails" class="detail-list hidden">
+                                    <div><dt>Date &amp; Time</dt><dd id="latestDate"></dd></div>
+                                    <div><dt>Loan Amount</dt><dd id="latestAmount"></dd></div>
+                                    <div><dt>Interest Rate</dt><dd id="latestRate"></dd></div>
+                                    <div><dt>Tenure</dt><dd id="latestTenure"></dd></div>
+                                    <div><dt>Monthly EMI</dt><dd id="latestEmi"></dd></div>
+                                    <div><dt>Total Interest</dt><dd id="latestInterest"></dd></div>
+                                    <div><dt>Total Repayment</dt><dd id="latestTotal"></dd></div>
+                                </dl>
+                            </div>
+
+                            <div class="card">
+                                <h3 class="card-title">Quick Navigation</h3>
+                                <div class="quick-grid">
+                                    <button type="button" class="quick-card" data-module="calculator">
+                                        <span class="quick-icon" aria-hidden="true">🧮</span>
+                                        <span>EMI Calculator</span>
+                                    </button>
+                                    <button type="button" class="quick-card" data-module="analysis">
+                                        <span class="quick-icon" aria-hidden="true">📊</span>
+                                        <span>EMI Analysis</span>
+                                    </button>
+                                    <button type="button" class="quick-card" data-module="compare">
+                                        <span class="quick-icon" aria-hidden="true">⚖️</span>
+                                        <span>Compare Loans</span>
+                                    </button>
+                                    <button type="button" class="quick-card" data-module="history">
+                                        <span class="quick-icon" aria-hidden="true">🕘</span>
+                                        <span>History</span>
+                                    </button>
+                                    <button type="button" class="quick-card" data-module="schedule">
+                                        <span class="quick-icon" aria-hidden="true">📅</span>
+                                        <span>Schedule</span>
+                                    </button>
+                                    <button type="button" class="quick-card" data-module="profile">
+                                        <span class="quick-icon" aria-hidden="true">👤</span>
+                                        <span>Profile</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card section-gap">
+                            <div class="card-header-row">
+                                <h3 class="card-title no-line">Recent Calculations</h3>
+                                <button type="button" class="btn btn-small btn-secondary" data-module="history">View All</button>
+                            </div>
+                            <p id="recentEmpty" class="placeholder-text">No calculations saved yet.</p>
+                            <div id="recentTableWrapper" class="table-wrapper hidden">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Date &amp; Time</th>
+                                            <th scope="col">Loan Amount</th>
+                                            <th scope="col">Rate</th>
+                                            <th scope="col">Tenure</th>
+                                            <th scope="col">Monthly EMI</th>
+                                            <th scope="col">Total Repayment</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= MODULE: EMI CALCULATOR ================= -->
+                    <section id="module-calculator" class="module" aria-label="EMI Calculator">
+                        <div class="module-intro">
+                            <h2>EMI Calculator</h2>
+                            <p>Enter your loan details to calculate your monthly EMI. Each calculation is saved to your history.</p>
+                        </div>
+
+                        <div class="calculator-layout">
+                            <div class="card">
+                                <h3 class="card-title">Loan Details</h3>
+
+                                <form id="emiForm" novalidate>
+                                    <div class="form-group">
+                                        <label for="loanAmount">Loan Amount (₹)</label>
+                                        <input type="number" id="loanAmount" name="loanAmount" placeholder="e.g. 500000" min="1" step="any" inputmode="decimal">
+                                        <small class="field-hint">Allowed range: ₹1,000 to ₹10,00,00,000</small>
+                                        <span class="error-message" id="loanAmountError"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="interestRate">Annual Interest Rate (%)</label>
+                                        <input type="number" id="interestRate" name="interestRate" placeholder="e.g. 8.5" min="0" step="any" inputmode="decimal">
+                                        <small class="field-hint">Allowed range: 0% to 50% (enter 0 for an interest-free loan)</small>
+                                        <span class="error-message" id="interestRateError"></span>
+                                    </div>
+
+                                    <fieldset class="form-group tenure-fieldset">
+                                        <legend>Loan Tenure</legend>
+                                        <div class="input-row">
+                                            <div class="input-with-label">
+                                                <label for="tenureYears">Years</label>
+                                                <input type="number" id="tenureYears" name="tenureYears" placeholder="e.g. 5" min="0" max="30" step="1" inputmode="numeric">
+                                            </div>
+                                            <div class="input-with-label">
+                                                <label for="tenureMonths">Months</label>
+                                                <input type="number" id="tenureMonths" name="tenureMonths" placeholder="e.g. 0" min="0" max="11" step="1" inputmode="numeric">
+                                            </div>
+                                        </div>
+                                        <small class="field-hint">Total tenure must be between 1 month and 30 years. Months can be 0 to 11.</small>
+                                        <span class="error-message" id="tenureError"></span>
+                                    </fieldset>
+
+                                    <div class="button-row">
+                                        <button type="submit" class="btn btn-primary">Calculate EMI</button>
+                                        <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div id="calcResults" class="card results-card hidden">
+                                <h3 class="card-title">Your Results</h3>
+
+                                <div class="summary-grid">
+                                    <div class="summary-item summary-emi">
+                                        <span class="summary-label">Monthly EMI</span>
+                                        <span class="summary-value" id="resultEmi">₹0</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Total Interest</span>
+                                        <span class="summary-value" id="resultInterest">₹0</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Total Repayment</span>
+                                        <span class="summary-value" id="resultTotal">₹0</span>
+                                    </div>
+                                </div>
+
+                                <p id="resultNote" class="result-note"></p>
+
+                                <div class="button-row">
+                                    <button type="button" id="goAnalysisBtn" class="btn btn-primary">View Analysis</button>
+                                    <button type="button" id="goScheduleBtn" class="btn btn-accent">View Schedule</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="calcPlaceholder" class="placeholder-text">
+                            Fill in the form and click <strong>Calculate EMI</strong> to see your results.
+                        </p>
+                    </section>
+
+                    <!-- ================= MODULE: EMI ANALYSIS ================= -->
+                    <section id="module-analysis" class="module" aria-label="EMI Analysis">
+                        <div class="module-intro">
+                            <h2>EMI Analysis</h2>
+                            <p>See how your repayment is divided between principal and interest.</p>
+                        </div>
+
+                        <div id="analysisEmpty" class="card empty-card">
+                            <p class="placeholder-text">No calculation selected yet. Calculate an EMI first to see the analysis.</p>
+                            <button type="button" class="btn btn-primary" data-module="calculator">Go to EMI Calculator</button>
+                        </div>
+
+                        <div id="analysisContent" class="analysis-layout hidden">
+                            <div class="card">
+                                <h3 class="card-title">Loan Summary</h3>
+                                <dl class="detail-list">
+                                    <div><dt>Loan Amount</dt><dd id="sumAmount"></dd></div>
+                                    <div><dt>Interest Rate</dt><dd id="sumRate"></dd></div>
+                                    <div><dt>Tenure</dt><dd id="sumTenure"></dd></div>
+                                    <div><dt>Monthly EMI</dt><dd id="sumEmi"></dd></div>
+                                    <div><dt>Total Interest</dt><dd id="sumInterest"></dd></div>
+                                    <div><dt>Total Repayment</dt><dd id="sumTotal"></dd></div>
+                                    <div><dt>Interest as % of Repayment</dt><dd id="sumShare"></dd></div>
+                                </dl>
+                            </div>
+
+                            <div class="card">
+                                <h3 class="card-title">Principal vs Interest</h3>
+                                <div class="chart-box">
+                                    <canvas id="emiChart" role="img" aria-label="Doughnut chart showing principal versus interest"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= MODULE: COMPARE LOANS ================= -->
+                    <section id="module-compare" class="module" aria-label="Compare Loans">
+                        <div class="module-intro">
+                            <h2>Compare Two Loans</h2>
+                            <p>Enter two loan offers and see which one costs you less.</p>
+                        </div>
+
+                        <form id="compareForm" novalidate>
+                            <div class="compare-layout">
+
+                                <div class="card">
+                                    <h3 class="card-title"><span class="badge badge-a">A</span> Loan Option A</h3>
+
+                                    <div class="form-group">
+                                        <label for="amountA">Loan Amount (₹)</label>
+                                        <input type="number" id="amountA" placeholder="e.g. 500000" min="1" step="any" inputmode="decimal">
+                                        <span class="error-message" id="amountAError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="rateA">Annual Interest Rate (%)</label>
+                                        <input type="number" id="rateA" placeholder="e.g. 8.5" min="0" step="any" inputmode="decimal">
+                                        <span class="error-message" id="rateAError"></span>
+                                    </div>
+                                    <fieldset class="form-group tenure-fieldset">
+                                        <legend>Loan Tenure</legend>
+                                        <div class="input-row">
+                                            <div class="input-with-label">
+                                                <label for="yearsA">Years</label>
+                                                <input type="number" id="yearsA" placeholder="e.g. 5" min="0" max="30" step="1" inputmode="numeric">
+                                            </div>
+                                            <div class="input-with-label">
+                                                <label for="monthsA">Months</label>
+                                                <input type="number" id="monthsA" placeholder="e.g. 0" min="0" max="11" step="1" inputmode="numeric">
+                                            </div>
+                                        </div>
+                                        <span class="error-message" id="tenureAError"></span>
+                                    </fieldset>
+                                </div>
+
+                                <div class="card">
+                                    <h3 class="card-title"><span class="badge badge-b">B</span> Loan Option B</h3>
+
+                                    <div class="form-group">
+                                        <label for="amountB">Loan Amount (₹)</label>
+                                        <input type="number" id="amountB" placeholder="e.g. 500000" min="1" step="any" inputmode="decimal">
+                                        <span class="error-message" id="amountBError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="rateB">Annual Interest Rate (%)</label>
+                                        <input type="number" id="rateB" placeholder="e.g. 9.5" min="0" step="any" inputmode="decimal">
+                                        <span class="error-message" id="rateBError"></span>
+                                    </div>
+                                    <fieldset class="form-group tenure-fieldset">
+                                        <legend>Loan Tenure</legend>
+                                        <div class="input-row">
+                                            <div class="input-with-label">
+                                                <label for="yearsB">Years</label>
+                                                <input type="number" id="yearsB" placeholder="e.g. 7" min="0" max="30" step="1" inputmode="numeric">
+                                            </div>
+                                            <div class="input-with-label">
+                                                <label for="monthsB">Months</label>
+                                                <input type="number" id="monthsB" placeholder="e.g. 0" min="0" max="11" step="1" inputmode="numeric">
+                                            </div>
+                                        </div>
+                                        <span class="error-message" id="tenureBError"></span>
+                                    </fieldset>
+                                </div>
+                            </div>
+
+                            <div class="button-row center-row">
+                                <button type="submit" class="btn btn-primary">Compare Loans</button>
+                                <button type="button" id="compareResetBtn" class="btn btn-secondary">Reset</button>
+                            </div>
+                        </form>
+
+                        <div id="compareResults" class="card section-gap hidden">
+                            <h3 class="card-title">Comparison Result</h3>
+
+                            <div class="table-wrapper">
+                                <table class="data-table compare-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Details</th>
+                                            <th scope="col">Loan A</th>
+                                            <th scope="col">Loan B</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Loan Amount</th>
+                                            <td id="cmpAmountA"></td>
+                                            <td id="cmpAmountB"></td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Interest Rate</th>
+                                            <td id="cmpRateA"></td>
+                                            <td id="cmpRateB"></td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Tenure</th>
+                                            <td id="cmpTenureA"></td>
+                                            <td id="cmpTenureB"></td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Monthly EMI</th>
+                                            <td id="cmpEmiA"></td>
+                                            <td id="cmpEmiB"></td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Total Interest</th>
+                                            <td id="cmpInterestA"></td>
+                                            <td id="cmpInterestB"></td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Total Repayment</th>
+                                            <td id="cmpTotalA"></td>
+                                            <td id="cmpTotalB"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div id="compareVerdict" class="verdict-box" role="status"></div>
+                        </div>
+                    </section>
+
+                    <!-- ================= MODULE: HISTORY ================= -->
+                    <section id="module-history" class="module" aria-label="Calculation History">
+                        <div class="module-intro">
+                            <h2>Calculation History</h2>
+                            <p>Your saved calculations are stored in this browser using LocalStorage and are linked to your account.</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header-row">
+                                <h3 class="card-title no-line">Saved Calculations (<span id="historyCount">0</span>)</h3>
+                                <button type="button" id="clearHistoryBtn" class="btn btn-small btn-danger">Clear All</button>
+                            </div>
+
+                            <p id="historyEmpty" class="placeholder-text">
+                                No calculations saved yet. Use the EMI Calculator and your results will appear here.
+                            </p>
+
+                            <div id="historyTableWrapper" class="table-wrapper hidden">
+                                <table class="data-table" id="historyTable">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Date &amp; Time</th>
+                                            <th scope="col">Loan Amount</th>
+                                            <th scope="col">Rate</th>
+                                            <th scope="col">Tenure</th>
+                                            <th scope="col">Monthly EMI</th>
+                                            <th scope="col">Total Interest</th>
+                                            <th scope="col">Total Repayment</th>
+                                            <th scope="col">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="historyBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= MODULE: AMORTIZATION SCHEDULE ================= -->
+                    <section id="module-schedule" class="module" aria-label="Amortization Schedule">
+                        <div class="module-intro">
+                            <h2>Amortization Schedule</h2>
+                            <p>Month-wise repayment breakdown for your selected calculation.</p>
+                        </div>
+
+                        <div id="scheduleEmpty" class="card empty-card">
+                            <p class="placeholder-text">No calculation selected yet. Calculate an EMI first to see the schedule.</p>
+                            <button type="button" class="btn btn-primary" data-module="calculator">Go to EMI Calculator</button>
+                        </div>
+
+                        <div id="scheduleContent" class="card hidden">
+                            <div class="card-header-row">
+                                <div>
+                                    <h3 class="card-title no-line">Repayment Schedule</h3>
+                                    <p id="scheduleInfo" class="schedule-info"></p>
+                                </div>
+                                <button type="button" id="downloadCsvBtn" class="btn btn-accent">⬇ Download CSV</button>
+                            </div>
+
+                            <div class="table-wrapper">
+                                <table class="data-table" id="scheduleTable">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Month</th>
+                                            <th scope="col">Opening Balance (₹)</th>
+                                            <th scope="col">EMI (₹)</th>
+                                            <th scope="col">Principal (₹)</th>
+                                            <th scope="col">Interest (₹)</th>
+                                            <th scope="col">Closing Balance (₹)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="scheduleBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= MODULE: PROFILE ================= -->
+                    <section id="module-profile" class="module" aria-label="Profile">
+                        <div class="module-intro">
+                            <h2>My Profile</h2>
+                            <p>Your demonstration account information.</p>
+                        </div>
+
+                        <div class="card profile-card">
+                            <div class="profile-header">
+                                <span id="profileAvatar" class="avatar avatar-large" aria-hidden="true">U</span>
+                                <div>
+                                    <h3 id="profileHeading" class="profile-name">User</h3>
+                                    <p class="profile-role">Demonstration Account</p>
+                                </div>
+                            </div>
+
+                            <dl class="detail-list">
+                                <div><dt>Full Name</dt><dd id="profileName"></dd></div>
+                                <div><dt>Email Address</dt><dd id="profileEmail"></dd></div>
+                                <div><dt>Phone Number</dt><dd id="profilePhone"></dd></div>
+                                <div><dt>Member Since</dt><dd id="profileSince"></dd></div>
+                                <div><dt>Total Calculations</dt><dd id="profileCalcCount"></dd></div>
+                            </dl>
+
+                            <p class="demo-notice">
+                                This account exists only in this browser's LocalStorage. It is not stored on any server
+                                and cannot be used on another device.
+                            </p>
+
+                            <div class="button-row">
+                                <button type="button" id="profileLogoutBtn" class="btn btn-danger">Logout</button>
+                            </div>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast message (short success / error messages) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Chart.js through CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Main JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
